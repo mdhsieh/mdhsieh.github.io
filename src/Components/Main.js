@@ -38,7 +38,7 @@ function Main(props) {
       </Typography>
       <Divider />
       {posts.map((post) => (
-        <PreviewBlogPost post={post} cutoff={200} path={"/" + post['id']} key={post['id']}></PreviewBlogPost>
+        <PreviewBlogPost post={post} lines={2} path={"/" + post['id']} key={post['id']}></PreviewBlogPost>
       ))}
     </Grid>
     </main>
