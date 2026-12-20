@@ -69,6 +69,12 @@ const options = {
       component: MarkdownListItem,
     },
     pre: PreBlock,
+    img: {
+      component: 'img',
+      props: {
+        style: { maxWidth: '100%', height: 'auto', display: 'block' },
+      },
+    },
   },
 };
 
