@@ -24,7 +24,7 @@
     "eject": "react-scripts eject",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build",
-    "postbuild": "cp public/_redirects build/_redirects"
+    "postbuild": "cp build/index.html build/404.html"
   },
   "devDependencies": {
     "gh-pages": "^3.2.3"
