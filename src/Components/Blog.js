@@ -4,6 +4,7 @@ import Grid from '@mui/material/Grid';
 import Container from '@mui/material/Container';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import Header from './Header';
 import Main from './Main';
 import Sidebar from './Sidebar';
@@ -49,9 +50,48 @@ To that end, I make software, write articles, and share what I\'ve learned with 
   image: 'images/profilepic.png',
 };
 
-const defaultTheme = createTheme();
+const COLOR_MODE_KEY = 'colorMode';
+
+function getStoredMode() {
+  try {
+    const stored = localStorage.getItem(COLOR_MODE_KEY);
+    return stored === 'light' || stored === 'dark' ? stored : null;
+  } catch (e) {
+    return null;
+  }
+}
 
 export default function Blog() {
+  // Follow the OS preference until the user explicitly picks a mode.
+  const prefersDark = useMediaQuery('(prefers-color-scheme: dark)', { noSsr: true });
+  const [storedMode, setStoredMode] = useState(getStoredMode);
+  const mode = storedMode || (prefersDark ? 'dark' : 'light');
+
+  const theme = React.useMemo(
+    () =>
+      createTheme({
+        palette: { mode },
+        components: {
+          MuiCssBaseline: {
+            styleOverrides: {
+              body: { transition: 'background-color 0.2s ease, color 0.2s ease' },
+            },
+          },
+        },
+      }),
+    [mode]
+  );
+
+  const toggleMode = () => {
+    const next = mode === 'dark' ? 'light' : 'dark';
+    setStoredMode(next);
+    try {
+      localStorage.setItem(COLOR_MODE_KEY, next);
+    } catch (e) {
+      // Storage unavailable (e.g. private browsing); toggle still works for this session.
+    }
+  };
+
   const [posts, setPosts] = useState(
     [
       { 
@@ -155,10 +195,10 @@ export default function Blog() {
   return (
     <Router>
       <ScrollToTop />
-      <ThemeProvider theme={defaultTheme}>
+      <ThemeProvider theme={theme}>
         <CssBaseline />
         <Container maxWidth="lg">
-          <Header title="Michael's Blog" sections={sections} />
+          <Header title="Michael's Blog" sections={sections} mode={mode} onToggleMode={toggleMode} />
             <Routes>
 
               <Route path="/" element={

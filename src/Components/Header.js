@@ -3,14 +3,22 @@ import PropTypes from 'prop-types';
 import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
 import Link from '@mui/material/Link';
+import Box from '@mui/material/Box';
+import IconButton from '@mui/material/IconButton';
+import Tooltip from '@mui/material/Tooltip';
+import LightModeIcon from '@mui/icons-material/LightModeOutlined';
+import DarkModeIcon from '@mui/icons-material/DarkModeOutlined';
 import {Link as RouterLink } from 'react-router-dom';
 
 function Header(props) {
-  const { sections, title } = props;
+  const { sections, title, mode, onToggleMode } = props;
+  const toggleLabel = mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
 
   return (
     <React.Fragment>
       <Toolbar sx={{ borderBottom: 1, borderColor: 'divider' }}>
+        {/* Spacer matching the toggle's width so the title stays centered */}
+        <Box sx={{ width: 34, flexShrink: 0 }} />
         <Typography
           component="h2"
           variant="h5"
@@ -21,6 +29,16 @@ function Header(props) {
         >
           {title}
         </Typography>
+        <Tooltip title={toggleLabel}>
+          <IconButton
+            onClick={onToggleMode}
+            color="inherit"
+            size="small"
+            aria-label={toggleLabel}
+          >
+            {mode === 'dark' ? <LightModeIcon /> : <DarkModeIcon />}
+          </IconButton>
+        </Tooltip>
       </Toolbar>
       <Toolbar
         component="nav"
@@ -53,6 +71,8 @@ Header.propTypes = {
     }),
   ).isRequired,
   title: PropTypes.string.isRequired,
+  mode: PropTypes.oneOf(['light', 'dark']).isRequired,
+  onToggleMode: PropTypes.func.isRequired,
 };
 
 export default Header;
